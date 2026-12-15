@@ -1,0 +1,43 @@
+---
+layout: post
+title: "Enum de MySql en Sql Server"
+date: 2012-05-11
+---
+
+
+<p>Si has llegado hasta aquí probablemente o eres un seguidor del blog, o... te has encontrado con el mismo problema que yo me encontré en su momento. Tal y como se puede ver <a href="https://dev.mysql.com/doc/refman/8.3/en/enum.html" target="_blank" rel="noopener">aquí </a>los ENUM se definen como: Un <code>ENUM</code> es un objeto de cadenas de caracteres con un valor elegido de una lista de valores permitidos que se enumeran explícitamente en la especificación de columna en tiempo de creación de la tabla.<u>Este concepto en SQL Server no existe como tal</u>, pero no es dificil de imitar el mismo. </p>
+<!--more-->
+<p>Para ello lo necesario es crear una tabla que lleve Id y Descripcion que incluya tantos registros como elementos tendría el enum en MySql. Una vez creada la tabla de la que se consumirán los datos que formarán el conjunto de nuestro campo. En la tabla que migramos de MySql en vez de que el campo sea de tipo enum le daremos al campo el tipo de dato del id de nuestra tabla de partida. Un ejemplo de exportación de una tabla podría ser la siguiente:</p>
+
+<p><b>MySql:</b></p>
+
+<script src="https://gist.github.com/rfsouto/8999500.js"></script>
+	
+<p><b>SQL Server:</b></p>
+
+<script src="https://gist.github.com/rfsouto/8999510.js"></script>
+	
+<p>Siendo EstadoOferta la nueva tabla donde tendremos los 4 registros que indicarían los 4 estados del ENUM de MySQL.</p>
+
+<p>Actualización: Saqué esta entrada antes de tiempo, antes de realizar las imágenes que quería subir y un ejemplo en sql server en el que se viera lo que quería explicar. De modo que me he creado un ejemplito bastante sencillo:</p>
+
+<p>Creamos la tabla que compone el enum</p>
+
+<script src="https://gist.github.com/rfsouto/8999524.js"></script>
+	
+	
+<p>Creamos una tabla de empleados, que recibirá el enum:</p>
+	
+<script src="https://gist.github.com/rfsouto/8999532.js"></script>
+	
+<p>Rellenamos los datos  que compondran el enumerado:</p>
+	
+<script src="https://gist.github.com/rfsouto/8999542.js"></script>
+	
+<p>Rellenamos los empleados recogiendo con un tipo de empleado ya creado anteriormente</p>
+
+<script src="https://gist.github.com/rfsouto/8999550.js"></script>
+	
+<p>Bien, hecho esto, todo dato que esté dado de alta en la tabla TipoEmpleado que se haya usado en Empleado no se podrá eliminar, si intentamos por ejemplo la sentencia <i> DELETE FROM TipoEmpleado WHERE IdTipoEmpleado=1 </i> que eliminaría el tipo de empleado que se asignó al empleado numero 1, se produce una excepción que indica lo siguiente:<i>Instrucción DELETE en conflicto con la restricción REFERENCE "FK__Empleado__IdTipo__03317E3D". El conflicto ha aparecido en la base de datos "test", tabla "dbo.Empleado", column 'IdTipoEmpleado'.</i></p>
+
+<p>Por tanto, la identidad referencial nos asegura que ese enum no va a ser corrompido si esos Id están usados en alguna de las tablas que heredan de los mismos, de forma que queden datos huérfanos. </p>

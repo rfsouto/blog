@@ -1,0 +1,24 @@
+---
+layout: post
+title: "[ES] Incorporar un SlideMenu como opción de un TabView con SwiftUI"
+date: 2024-02-16
+---
+
+
+<p>En el mundo del desarrollo de aplicaciones móviles, es común encontrarse con situaciones inesperadas durante las migraciones de versiones y las actualizaciones de código. A veces, nos topamos con desafíos que no están contemplados de forma predeterminada en los controles base originales. Un ejemplo sencillo es la integración de un menú deslizante (SlideMenu) dentro de una TabView en SwiftUI. En este artículo, exploraremos cómo abordar este escenario específico y aprenderemos cómo lanzar un SlideMenu desde una TabView en nuestras aplicaciones.</p>
+
+<!--more-->
+
+<p>Para comenzar, lo primero que necesitamos es un <code>enum</code> que reflejará los distintos tabs que queremos mostrar en nuestra TabView. Esto nos ayudará a tener todo organizado, facilitará la lectura y será la clave para mantener el tab original cuando se pulse la opción de menú en el tabview.</p>
+
+<p><script src="https://gist.github.com/rfsouto/9f040ffba951d53d177c003630729641.js"></script></p>
+
+<p>Luego de haber establecido los cimientos, es hora de adentrarnos en la construcción del SlideMenu en sí. Para lograr esto, crearemos una vista que estará oculta en la parte izquierda de la pantalla, fuera de la vista del usuario. Para hacerlo, estableceremos su <code>width</code> con un valor negativo. Así, estará listo para hacer su gran entrada en el momento adecuado. Cuando llegue el momento de revelarlo, implementaremos una animación que se activará con la transición de <code>isMenuOpen</code>, dándole vida a nuestro SlideMenu.</p>
+
+<p><script src="https://gist.github.com/rfsouto/d7b78101d62a27918b3bb08e3f7eb47f.js"></script></p>
+
+<p>Para finalizar construímos ya el TabView, teniendo en cuenta que en las opciones que no son de menú tendremos que guardar en el onAppear el último tab seleccionado (Líneas 23, 33 y 43). Esto nos va a permitir frenar la navegación en nuestro tab que alberga la opción de menú reasignando la opción anterior como seleccionada (Línea 53). Para el ejemplo el primer tab es rojo, el segundo amarillo, el tercero azul  y el cuarto tendría un panel verde pero en su lugar lo que veremos no será ese panel si no el menú que se despliega desde el lado izquierdo también de color verde. </p>
+
+<p><script src="https://gist.github.com/rfsouto/9a2219f2d1e94249f8d17aaccaf5d7db.js"></script></p>
+
+<p>El proyecto completo de ejemplo se puede clonar en <a href="https://github.com/rfsouto/TabViewWithSideMenu">github</a></p>

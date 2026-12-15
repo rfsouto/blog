@@ -1,0 +1,61 @@
+---
+layout: post
+title: "La accesibilidad móvil es un caos (y no es culpa de los desarrolladores)"
+date: 2026-11-04
+---
+
+
+<p>Si has pedido un informe de accesibilidad para una app, probablemente hayas visto esto: dos auditores distintos, la misma app, dos notas distintas. No porque uno sea mejor que el otro, sino porque el sistema les permite llegar a conclusiones diferentes.</p>
+
+<!--more-->
+
+<h2 class="wp-block-heading">Una norma de web aplicada a algo que no es web</h2>
+
+<p>WCAG nació para documentos HTML. Hablan de enlaces, encabezados, formularios, foco de teclado, DOM. Cuando llegó la era móvil, en lugar de crear un estándar específico, se optó por <strong>extender la interpretación</strong>: W3C publicó guías sobre cómo aplicar WCAG a móvil, y en Europa la EN 301 549 trasladó esos criterios a software y apps.</p>
+
+<p>El resultado es una norma que funciona por analogía. ¿Qué es un "encabezado" en SwiftUI? ¿Y un "landmark"? ¿Cómo se aplica el criterio de "reflow" en una app que gira entre orientaciones? ¿Qué significa "navegación por teclado" cuando el usuario usa VoiceOver con gestos, Switch Control o Voice Control? Cada criterio requiere que alguien lo traduzca, y esa traducción es donde empieza la subjetividad.</p>
+
+<h2 class="wp-block-heading">Sin metodología objetiva, el resultado depende del auditor</h2>
+
+<p>En web existe al menos WCAG-EM, herramientas como axe o Lighthouse, y una base común de técnicas suficientes. En móvil:</p>
+
+<ul class="wp-block-list"><li><strong>No hay una metodología de muestreo ampliamente aceptada.</strong> ¿Qué pantallas se auditan? ¿Qué flujos? ¿Qué dispositivos y versiones de sistema?</li>
+
+<li><strong>Las herramientas automáticas cubren muy poco.</strong> El Accessibility Inspector y Android Scanner detectan lo básico, pero casi todo lo relevante (orden de lectura, etiquetas con sentido, gestos alternativos) es manual.</li>
+
+<li><strong>El comportamiento depende de la plataforma.</strong> Lo que VoiceOver anuncia de una forma, TalkBack lo anuncia de otra. ¿Cuál es "el correcto"?</li>
+
+<li><strong>Criterios ambiguos de conformidad.</strong> ¿Un elemento con etiqueta técnicamente presente pero poco útil cumple o no? Depende de a quién preguntes.</li>
+</ul>
+
+<p>Y como la conformidad suele medirse como pasa/no pasa por criterio, una sola interpretación distinta puede mover la nota de una app de "conforme parcialmente" a "no conforme".</p>
+
+<h2 class="wp-block-heading">Las guías de plataforma no son una norma</h2>
+
+<p>Apple y Google publican guías excelentes (HIG, Material). Pero son recomendaciones de diseño, no requisitos verificables, y no tienen valor normativo. Un auditor puede usarlas como referencia o ignorarlas, y ambas decisiones son defendibles.</p>
+
+<h2 class="wp-block-heading">Por qué esto importa</h2>
+
+<p>Porque los informes de accesibilidad tienen consecuencias: contratos públicos, sanciones, reputación, y sobre todo usuarios que no pueden usar tu producto. Si el mismo trabajo da resultados distintos según quién lo revise:</p>
+
+<ol class="wp-block-list"><li><strong>El desarrollador no sabe qué arreglar</strong>, porque no sabe qué criterio aplicará el siguiente auditor.</li>
+
+<li><strong>El incentivo se pervierte.</strong> Se acaba optimizando para pasar la auditoría, no para que la app sea usable con VoiceOver.</li>
+
+<li><strong>El usuario con discapacidad pierde</strong>, porque la nota no refleja su experiencia real.</li>
+</ol>
+
+<h2 class="wp-block-heading">Qué haría falta</h2>
+
+<ul class="wp-block-list"><li>Una <strong>guía de aplicación específica para apps nativas</strong>, con criterios de éxito interpretados para móvil, no por analogía con el DOM.</li>
+
+<li>Una <strong>metodología de evaluación estándar</strong>: qué se muestrea, en qué dispositivos, con qué tecnologías de asistencia y con qué criterio de aprobado.</li>
+
+<li><strong>Pruebas de referencia</strong>: casos concretos de "esto cumple, esto no" para componentes habituales (listas, modales, gestos personalizados, controles adaptables).</li>
+
+<li>Que las <strong>auditorías documenten sus decisiones de interpretación</strong>, para que sean reproducibles y discutibles.</li>
+</ul>
+
+<p>Hasta entonces, la accesibilidad móvil seguirá dependiendo más de quién te audite que de lo que hayas construido. Y eso, para algo que se supone que es una cuestión de derechos, es inaceptable.</p>
+
+<p></p>

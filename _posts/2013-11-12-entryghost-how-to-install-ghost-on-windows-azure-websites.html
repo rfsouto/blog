@@ -1,0 +1,58 @@
+---
+layout: post
+title: "[EN][#TryGhost] How to install Ghost on Windows Azure WebSites"
+date: 2013-11-12
+---
+
+
+<p>I've recently had the pleasure of meeting the Ghost blogging project. After a couple of weeks with doubts, I needed to try to make an assessment of how the platform is. The first problem is that Ghost is being based on node.js and today few hosting providers allow installing this application on their shared hosting.</p>
+
+<!--more-->
+
+<p>Many users think Wordpress has grown from a blogging platform to be a full CMS and too complex for everyday use and simple that many users need. That is probably the gap Ghost comes to occupy: blogging platform exclusively for bloggers. So let's do a little walkthrough about how to install ghost on azure web sites.</p>
+
+<h2>Prerequisites</h2>
+
+<ul>
+	<li>Get Ghost prebuilt from <a title="https://ghost.org/download/" href="https://ghost.org/download/">https://ghost.org/download/</a></li>
+	<li>Get Nodejs (0.10 or above) from <a href="http://nodejs.org">http://nodejs.org</a></li>
+	<li>Get, if you don´t have one, an <a href="http://www.azure.com">Azure Trial</a></li>
+	<li>Get node Azure command line executing "npm install azure-cli --g" on Command Prompt</li>
+</ul>
+
+<h2>Configure Azure Command Line</h2>
+
+<p>To configure Azure Client we need to download azure account configuration, for that execute on the command prompt:
+
+<script src="https://gist.github.com/rfsouto/9088338.js"></script>
+
+<p>This launches a browser, you need to sign in and get cert. After that we import the account configuration for setup locally changing  for the path of the cert obtained on the before step:
+
+<script src="https://gist.github.com/rfsouto/9088345.js"></script>
+
+<h2>Ready Ghost to upload</h2>
+
+<p>Unzip the Ghost prebuilt code downloaded into a folder. At this moment the prebuilt version is 0.3.3 and it can´t be uploaded to azure web sites. We need to fix some data. On the package.json upload the values of this package "express" to "3.4.0" and "express-hbs": "0.5.0". If you have higher version of those package don´t edit json file. After that just need another change on server.js from "ghost.config().server.port" to "process.env.PORT || ghost.config().server.port" at "server.listen" declaration.</p>
+
+<p> Then, on the unzip path command prompt:</p>
+
+<script src="https://gist.github.com/rfsouto/9088352.js"></script>
+
+<p>Create on root unziped folder a server.js file and write inside "var GhostServer = require('./index');"</p>
+
+<h2>Config Ghost before upload</h2>
+
+<p>Copy config.example.js to config.js and made some changes:</p>
+
+<script src="https://gist.github.com/rfsouto/9088359.js"></script>
+
+<p>On the production section we need to change url, user/pass for email and modify port. 'process.env.PORT' is how iisnode and Azure get the Port number. </p>
+
+<h2>Upload Site</h2>
+<p>Now it´s Git time!</p>
+
+<script src="https://gist.github.com/rfsouto/9088371.js"></script>
+
+<p>If all run correctly we have now our ghost core on azure but if azure can´t deploy well we should try to run ghost locally starting local server with "npm start" command and see the errors</p>
+
+<p>As example i made my own copy of my blog on Ghost & Azure: <a href="http://rfsouto.azurewebsites.net">Rfsouto Site on Azure!</a></p>

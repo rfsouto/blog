@@ -1,0 +1,33 @@
+---
+layout: post
+title: "SimpleMembership de MVC4: uso y adaptación a tablas propias"
+date: 2013-08-18
+---
+
+
+<p>Mientras realizaba la migración de asp.net mvc 2 a mvc4 descubrí que una de las adaptaciones realizadas en el cambio de MVC3 a MVC4 es que se han incluído una serie de mejoras y facilidades al MembershipService que se usaba en la versión 2 renombrándolo como SimpleMembership, y desde luego que se vuelve realmente simple su uso y adaptación. En este pequeño artículo vamos a ver como aplicarlo a una tabla que ya tengamos y añadir algunos datos para que nos los rellene en esta tabla. </p>
+
+<!--more-->
+
+<p>Con la introducción de MVC4 el equipo de asp.net buscaba adaptar el MembershipService a un formato más simple y más adaptable, cuando creamos un nuevo proyecto MVC4 tenemos en la carpeta "Filters" el archivo InitializeSimpleMembershipAttribute.cs que contiene la clase que inicializa el SimpleMembership (SimpleMembershipInitializer) y que configura este para que apunte a la table y a los campos idusuario y usuario que se usarán por defecto tal que así:</p>
+
+<script src="https://gist.github.com/rfsouto/9088221.js"></script>
+
+<p>Esta porción de código mapea en la conexión que le indiquemos (en este caso usa DefaultConnection del archvio web.config) la tabla en la que se gestionarán los usuarios (UserProfile) y los campos que gestionarán el id de usuario (UserId) y el campo que albergará el nombre de usuario (UserName). A mayores de todo esto incluye que si la tabla no existiese esta se creará. </p>
+
+<p>Si queremos usar nuestra propia tabla para la gestión de los usuarios, sólo necesitaremos que nuestra tabla incluya un campo para el id de usuario y otra para el nombre de usuario, podríamos usar por ejemplo como campo de nombre usuario el correo de registro, y así el login se produciría con el correo de registro. En mi caso ya tenía una base de datos que usaba para ejemplos y demos, así que reutilicé esta tabla: </p> 
+<img src="http://rfsouto.com/wp-content/uploads/2013/08/users1.png" alt="users" width="240" height="159" class="aligncenter size-full wp-image-743" />
+
+<p>En esta tabla los campos que quiero que utilice SimpleMembership son "IdUsuarios" como id y "Usuarios" para el nombre del usuario, así que cambio la cadena anterior por esta: </p>
+
+<script src="https://gist.github.com/rfsouto/9088228.js"></script>
+
+<p>De este modo SimpleMembership al realizar la llamada a WebSecurity.CreateUserAndAccount para crear la cuenta de usuario lo realizará sobre la tabla que yo he asignado en vez de sobre la que tiene configurada por defecto. La utilidad de usar SimpleMembership sobre la de generar nuestra propia gestión de usuarios es que él ya se ocupa de gestionar y encriptar las contraseñas, de manera simple proporciona también una forma de realizar una validación del registro mediante el envío de un mail de confirmación que intentaré mostrar en el futuro y además nos permite modificar la creación de la cuenta dándole un objeto con los valores a rellenar de nuestra tabla. Un ejemplo sería si quisiéramos rellenar el correo en la tabla que mostramos con anterioridad, sería suficiente con adaptar la línea de CreateUserAndAccount de la siguiente manera:</p>
+
+<script src="https://gist.github.com/rfsouto/32f6a0bed99095f6276d.js"></script>
+
+<p> Así al mismo tiempo que se crea la cuenta de usuario se rellena el campo correo con los datos del registro, de la misma manera podemos rellenar todos aquellos datos que necesitemos que sean persistentes en el mismo, o aquellos datos que queramos inicializar en el registro o guardar tras este como la fecha de registro. </p>
+
+<p>Para profundizar más en el tema recomiendo <a href="http://blog.osbornm.com/2010/07/21/using-simplemembership-with-asp.net-webpages">el artítulo de Matthew M. Osborn</a> (<a href="https://twitter.com/osbornm">@osbornm</a>) que habla acerca de las novedades que se introdujeron en MVC4 y como utilizar algunas de ellas.</p>
+
+<p>Espero que este artículo os ayude en vuestros desarrollos y si es así que comentéis vuestras casuísticas.</p>

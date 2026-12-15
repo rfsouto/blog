@@ -1,0 +1,419 @@
+/*
+	Theme Name: THIS.rfsouto()
+	Theme URI: http://rfsouto.com
+	Description: Theme for RFSouto.com
+	Version: 1.0
+	Author: Ruben Fernandez (@rf1souto)
+	Author URI: https://rfsouto.com
+	Tags: Blank, HTML5, CSS3
+	License: MIT
+*/
+/*------------------------------------*\
+    MAIN
+\*------------------------------------*/
+
+/* global box-sizing */
+*,
+*:after,
+*:before {
+	box-sizing:border-box;
+	-webkit-box-sizing:border-box;
+	-moz-box-sizing:border-box;
+	-webkit-font-smoothing:antialiased;
+	text-rendering:optimizeLegibility;
+}
+/* html element 62.5% font-size for REM use */
+html {
+	font-size:62.5%;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 18px;
+}
+body {
+    font-family: 'Noto Sans', sans-serif;
+	color:#444;
+}
+/* clear */
+.clear:before,
+.clear:after {
+    content:' ';
+    display:table;
+}
+
+.clear:after {
+    clear:both;
+}
+.clear {
+    *zoom:1;
+}
+img {
+	max-width:100%;
+	vertical-align:middle;
+}
+a {
+	color:#00a1f1;
+	text-decoration:none;
+}
+a:hover {
+	color:#444;
+}
+a:focus {
+	outline:0;
+}
+a:hover,
+a:active {
+	outline:0;
+}
+input:focus {
+	outline:0;
+	border:1px solid #04A4CC;
+}
+
+ul li {
+  list-style-type: square;
+}
+
+/*------------------------------------*\
+    STRUCTURE
+\*------------------------------------*/
+
+/* wrapper */
+.wrapper {
+	margin:0 auto;
+	position:relative;
+}
+/* header */
+.header {
+	
+}
+/* logo */
+.logo {
+	font-size: 72px;
+    text-align: center;
+}
+.logo .title-blue{
+    color: #00a1f1;
+}
+
+.logo a{
+    color:#444;
+}
+/* nav */
+.nav {
+font-size: 14px;
+margin-left: 12px;
+margin: 0 auto;
+text-align: center;
+}
+
+.nav .menu-item{
+    display: inline-block;
+    position: relative;  
+    padding: 0 40px;
+}
+
+.page_item{
+    display: inline-block;
+    position: relative;  
+    padding: 0 40px;
+}
+
+menu, ol, ul{
+    padding: 0;
+}
+
+ul li.current_page_item > a,
+ul li.current_page_ancestor > a,
+ul li.current-menu-ancestor > a,
+ul li.current-menu-item > a,
+ul li.current-menu-parent > a {	border-bottom-style: solid;	border-bottom-width: 1px;
+    padding-bottom: 10px;
+}
+ul li.current_page_item a,
+ul li.current_page_ancestor a,
+li.current-menu-ancestor a,
+ul li.current-menu-item a,
+ul li.current-menu-parent a,
+ul li a:hover {	border-bottom-style: solid;	border-bottom-width: 1px;
+    padding-bottom: 10px;
+}
+/* Site-Description*/
+#site-description{
+float: none;
+line-height: 1.4em;
+color: grey;
+margin: 5px 0 10px 0;font-size: 18px;
+text-align:center;
+}
+/* sidebar */
+.sidebar {
+	
+}
+/* footer */
+.footer {
+    margin-top: 60px;
+    padding-top: 50px;
+    padding-bottom: 120px;
+    background: #525252;
+    color: white;
+    text-align: center;
+}
+
+.imin{
+    font-size: 36px;
+    margin-bottom: 1.5em;
+}
+
+.redes{
+    font-size: 18px;
+}
+
+.redes a{
+    color: white;
+}
+
+.redes img{
+    margin-left: 30px;
+    margin-right: 10px;
+}
+
+img#wpstats{
+   display: none;
+}
+
+
+/*Post*/
+.post{
+    border-top: 1px solid #525252;
+    margin-top: 25px;
+    padding-top: 25px;
+}
+
+h2{
+  font-size: 36px; 
+  font-weight: normal; 
+}
+
+h2 a{
+  color:#444; 
+}
+
+.post-center{
+    margin: 0 auto;
+    max-width: 700px;
+    font-size: 18px;
+}
+
+/*------------------------------------*\
+    PAGES
+\*------------------------------------*/
+.page .type-page{
+    border-top: 1px solid #525252;
+    margin-top: 25px;
+    padding-top: 25px;
+}
+
+.pagination{
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 40px;
+}
+
+.pagination img{
+    margin-right: 20px;
+}
+
+.pagesli 
+{
+    background: url(/Images/arrow_icon.gif) no-repeat 7px 7px transparent;
+    list-style-type: none;
+    margin: 0;
+    padding: 0px 0px 1px 24px;
+    vertical-align: middle;
+}
+
+/*------------------------------------*\
+    IMAGES
+\*------------------------------------*/
+
+
+
+
+
+/*------------------------------------*\
+    RESPONSIVE
+\*------------------------------------*/
+
+@media only screen and (min-width:320px) {
+
+}
+@media only screen and (min-width:480px) {
+
+}
+@media only screen and (min-width:768px) {
+
+}
+@media only screen and (min-width:1024px) {
+
+}
+@media only screen and (min-width:1140px) {
+
+}
+@media only screen and (min-width:1280px) {
+
+}
+@media only screen and (-webkit-min-device-pixel-ratio:1.5),
+	   only screen and (min-resolution:144dpi) {
+
+}
+
+/*------------------------------------*\
+    MISC
+\*------------------------------------*/
+
+::selection {
+	background:#04A4CC;
+	color:#FFF;
+	text-shadow:none;
+}
+::-webkit-selection {
+	background:#04A4CC;
+	color:#FFF;
+	text-shadow:none;
+}
+::-moz-selection {
+	background:#04A4CC;
+	color:#FFF;
+	text-shadow:none;
+}
+   
+/*------------------------------------*\
+    WORDPRESS CORE
+\*------------------------------------*/
+   
+.alignnone {
+	margin:5px 20px 20px 0;
+}
+.aligncenter,
+div.aligncenter {
+	display:block;
+	margin:5px auto 5px auto;
+}
+.alignright {
+	float:right;
+	margin:5px 0 20px 20px;
+}
+.alignleft {
+	float:left;
+	margin:5px 20px 20px 0;
+}
+.aligncenter {
+	display:block;
+	margin:5px auto 5px auto;
+}
+a img.alignright {
+	float:right;
+	margin:5px 0 20px 20px;
+}
+a img.alignnone {
+	margin:5px 20px 20px 0;
+}
+a img.alignleft {
+	float:left;
+	margin:5px 20px 20px 0;
+}
+a img.aligncenter {
+	display:block;
+	margin-left:auto;
+	margin-right:auto;
+}
+.wp-caption {
+	background:#FFF;
+	border:1px solid #F0F0F0;
+	max-width:96%;
+	padding:5px 3px 10px;
+	text-align:center;
+}
+.wp-caption.alignnone {
+	margin:5px 20px 20px 0;
+}
+.wp-caption.alignleft {
+	margin:5px 20px 20px 0;
+}
+.wp-caption.alignright {
+	margin:5px 0 20px 20px;
+}
+.wp-caption img {
+	border:0 none;
+	height:auto;
+	margin:0;
+	max-width:98.5%;
+	padding:0;
+	width:auto;
+}
+.wp-caption .wp-caption-text,
+.gallery-caption {
+	font-size:11px;
+	line-height:17px;
+	margin:0;
+	padding:0 4px 5px;
+}
+.sticky {
+	
+}
+.bypostauthor {
+	
+}
+
+/*------------------------------------*\
+    PRINT
+\*------------------------------------*/
+
+@media print {
+	* {
+		background:transparent !important;
+		color:#000 !important;
+		box-shadow:none !important;
+		text-shadow:none !important;
+	}
+	a,
+	a:visited {
+		text-decoration:underline;
+	}
+	a[href]:after {
+		content:" (" attr(href) ")";
+	}
+	abbr[title]:after {
+		content:" (" attr(title) ")";
+	}
+	.ir a:after,
+	a[href^="javascript:"]:after,
+	a[href^="#"]:after {
+		content:"";
+	}
+	pre,blockquote {
+		border:1px solid #999;
+		page-break-inside:avoid;
+	}
+	thead {
+		display:table-header-group;
+	}
+	tr,img {
+		page-break-inside:avoid;
+	}
+	img {
+		max-width:100% !important;
+	}
+	@page {
+		margin:0.5cm;
+	}
+	p,
+	h2,
+	h3 {
+		orphans:3;
+		widows:3;
+	}
+	h2,
+	h3 {
+		page-break-after:avoid;
+	}
+}

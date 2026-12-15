@@ -1,0 +1,12 @@
+---
+layout: post
+title: "Los .exe abren un programa diferente"
+date: 2012-05-10
+---
+
+
+<p>Este caso por extraño que parezca me sucedió hoy, al ejecutar un programa se me abría la consola de Windows, y después de varios intentos encontré la solución.   Muchas de las soluciones encontradas por internet me indicaban que cambiase el registro de windows cambiando la asociación de los archivos en la rama Root del registro.  La solución real y que me funcionó es la siguiente:</p> 
+<script src="https://gist.github.com/rfsouto/9041957.js"></script>
+<p>Realmente yo realicé sólo la opción rapida:</p>
+<b><span></span></b>
+<p>En esa rama tenía un valor que era el de la otra aplicación que se abría, lo eliminé y como nuevo.</p>

@@ -1,0 +1,48 @@
+---
+layout: post
+title: "[ES] Migrando mi SlideMenu a @Observable: dos cosas que no esperaba al medir"
+date: 2026-09-22
+---
+
+
+<p>En <a href="URL_POST_ANTERIOR">el post anterior</a> monté un ViewModel para gestionar el SlideMenu de un <code>TabView</code>, y acabé escribiendo un <code>Binding</code> manual con <code>get</code> y <code>set</code> porque el atajo <code>$viewModel.option</code> no me funcionaba. Con <code>@Observable</code> disponible desde iOS 17, me pregunté si la migración cambiaba algo. La hice y la medí con UI tests en simuladores, y salieron dos resultados que no esperaba. </p>
+
+<!--more-->
+
+<p><strong>La migración</strong></p>
+
+<p>El ViewModel pierde <code>Combine</code> y <code>@Published</code>, y gana <code>@Observable</code>. <code>originalOption</code> lleva <code>@ObservationIgnored</code>, porque ninguna vista lo lee:</p>
+
+<p><script src="https://gist.github.com/rfsouto/0181596404fed4b6436aefbcd165ae10.js"></script></p>
+
+<p>En la vista, <code>@StateObject</code> pasa a <code>@State</code>:</p>
+
+<p><script src="https://gist.github.com/rfsouto/5245b5113697e4fbb75371148bc721a8.js"></script></p>
+
+<p>El <code>didSet</code> que devuelve la pestaña anterior al pulsar "Menu" sigue funcionando bajo <code>@Observable</code>. El <a href="https://github.com/rfsouto/TabViewWithSideMenuObservable/compare/v1-observableobject...v2-observable">diff completo</a> son dos ficheros.</p>
+
+<p><strong>Sorpresa 1: @Observable no arregla el atajo <code>$</code></strong></p>
+
+<p>Esperaba que <code>$viewModel.option</code> funcionara tras migrar. Lo probé con un UI test que pulsa "Menu" y comprueba que sigue seleccionada la pestaña anterior y que se ve su contenido:</p>
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>iOS (simulador)</th><th>v1 (<code>ObservableObject</code>)</th><th>v2 (<code>@Observable</code>)</th></tr></thead><tbody><tr><td>17.2</td><td>Falla con <code>$</code></td><td>Falla con <code>$</code></td></tr><tr><td>18.1 a 18.6, 26.2, 27.0</td><td>Pasa</td><td>Pasa</td></tr></tbody></table></figure>
+
+<p>Lo que separa los resultados es el runtime, no la migración. En 17.2, con <code>$</code>, el menú se abre pero se queda seleccionada la pestaña "Menu" y se ve el contenido verde. El <code>Binding</code> manual pasa en todos los runtimes, en v1 y en v2. Si tu target incluye iOS 17.x, mi recomendación es mantenerlo. Solo probé el 17.2, así que la frontera está entre 17.2 y 18.1, y no sé por qué falla en 17.2.</p>
+
+<p><strong>Sorpresa 2: el comportamiento de <code>@State</code> depende de Xcode</strong></p>
+
+<p>Quería comprobar si <code>@State</code> crea el ViewModel una vez o en cada reevaluación del padre, como hace <code>@StateObject</code>. Monté un <code>RootView</code> que construye <code>ContentView()</code> dentro de su <code>body</code>, con un contador que fuerza reevaluaciones, y conté cuántas veces se ejecuta el <code>init</code> del ViewModel al arrancar y tras 3 pulsaciones:</p>
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Compilado con</th><th><code>@StateObject</code></th><th><code>@State</code></th></tr></thead><tbody><tr><td>Xcode 26.2 (Swift 6.2.3)</td><td>1 → 1</td><td>1 → 4</td></tr><tr><td>Xcode 27.0 (Swift 6.4)</td><td>1 → 1</td><td>1 → 1</td></tr></tbody></table></figure>
+
+<p>Lo determina el compilador, no el sistema donde corre la app: un binario de Xcode 27 da 1 → 1 en iOS 17.2 y uno de Xcode 26.2 da 1 → 4 en iOS 27. Con Xcode 26.2 reproduje el comportamiento clásico: <code>@State</code> reconstruye el ViewModel, sea <code>@Observable</code> o <code>ObservableObject</code>. Con Xcode 27 no lo veo en ninguno de los casos.</p>
+
+<p>Apple lo explica en la sesión <a href="https://developer.apple.com/videos/play/wwdc2026/269/?time=1388">What's new in SwiftUI</a> de WWDC26: <code>State</code> pasa a ser un macro, las clases guardadas en él se inicializan una sola vez, y según Apple esto llega también a las versiones desde iOS 17. Lo que yo he comprobado es el resultado, no el mecanismo interno. Si compilas con Xcode 26.x, <code>@StateObject</code> sigue siendo la opción segura para no recrear el ViewModel.</p>
+
+<p>Un aviso de la misma sesión que no he reproducido: con el macro, si un <code>@State</code> tiene valor por defecto y además lo asignas en el <code>init</code>, Xcode 27 da un error de uso antes de inicializar. Apple recomienda quitar el valor por defecto.</p>
+
+<p><strong>Cómo lo medí y qué no cubre</strong></p>
+
+<p>Todo sale de UI tests y de un script, con las tablas completas en <a href="https://github.com/rfsouto/TabViewWithSideMenuObservable/blob/medicion-2026-09-21/RESULTS.md">RESULTS.md</a> y el script en <a href="https://github.com/rfsouto/TabViewWithSideMenuObservable/blob/medicion-2026-09-21/scripts/run_matrix.sh">scripts/run_matrix.sh</a>. Cada celda del Binding se ejecutó 3 veces, y cada celda de inits una vez. Las pruebas del Binding son solo con Xcode 27, en simuladores de iPhone, sin iPad ni dispositivo físico ni otros 17.x. Una ejecución del test falló una vez por una pulsación no registrada y pasó en las dos repeticiones siguientes.</p>
+
+<p>El proyecto está en <a href="https://github.com/rfsouto/TabViewWithSideMenuObservable">TabViewWithSideMenuObservable</a>. Los tags <a href="https://github.com/rfsouto/TabViewWithSideMenuObservable/tree/v1-observableobject"><code>v1-observableobject</code></a> y <a href="https://github.com/rfsouto/TabViewWithSideMenuObservable/tree/v2-observable"><code>v2-observable</code></a> permiten ver el antes y el después.</p>

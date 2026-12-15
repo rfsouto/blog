@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+  <head>
+  <meta charset="UTF-8">
+  <title>Blog : self.rfsouto()</title>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+  <!-- icons -->
+  <link href="/assets/img/icons/logor.png" rel="shortcut icon">
+  <link href="/assets/img/icons/touch.png" rel="apple-touch-icon-precomposed">
+
+  <!-- fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Noto+Sans:400,400italic,700,700italic" rel="stylesheet" type="text/css">
+
+  <!-- css -->
+  <link rel="stylesheet" href="/assets/css/normalize.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Page 4 of 5 for Blog | self.rfsouto()</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Blog" />
+<meta name="author" content="rfsouto" />
+<meta property="og:locale" content="en_GB" />
+<meta name="description" content="Please wait, developing…" />
+<meta name="twitter:description" property="og:description" content="Please wait, developing…" />
+<link rel="canonical" href="http://localhost:4000/page/4/" />
+<meta property="og:url" content="http://localhost:4000/page/4/" />
+<meta property="og:site_name" content="self.rfsouto()" />
+<meta property="og:type" content="website" />
+<link rel="prev" href="http://localhost:4000/page/3/" />
+<link rel="next" href="http://localhost:4000/page/5/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Blog" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"rfsouto"},"description":"Please wait, developing…","headline":"Blog","url":"http://localhost:4000/page/4/"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+
+  <body>
+    <div class="wrapper">
+      <!-- header -->
+<header class="header clear" role="banner">
+  <!-- nav -->
+  <nav class="nav" role="navigation">
+    <ul>
+      <li class="menu-item">
+        <a href="/">Blog</a>
+      </li>
+      <li class="menu-item">
+        <a href="/about/">About</a>
+      </li>
+    </ul>
+  </nav>
+  <!-- /nav -->
+
+  <!-- logo -->
+  <div class="logo">
+    <a href="/" title="self.rfsouto()" rel="home">
+      <span class="title-blue">self.</span>rfsouto();
+    </a>
+  </div>
+  <div id="site-description">Please wait, developing...</div>
+  <!-- /logo -->
+</header>
+<!-- /header -->
+
+
+      <!-- section -->
+<section role="main">
+
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2013/02/20/wordpress-bad-value-category-tag-for-attribute-rel-on-element-a/" title="WordPress: Bad value category tag for attribute rel on element a">WordPress: Bad value category tag for attribute rel on element a</a>
+      </h2>
+      <p>Si el validador del <a href="http://validator.w3.org/" target="_blank" rel="noopener">W3C</a> te está devolviendo este error que indica que tienes un valor de rel incorrecto sucede porque está encontrando espacios en el mismo.</p>
+<!--more-->
+<p>Por alguna razón la gente de Wordpress todavía no lo ha arreglado en las últimas versiones. El problema se arregla editando el archivo:
+wp-includes/category-template.php
+</p>
+<p>Estes son los pasos a seguir para arreglar el problema:</p>
+<p>Hay que ir a la linea 163 de nuestro archivo de category template (wp-includes/category-template.php):
+</p>
+<pre>
+$rel = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
+</pre>
+<p>Y eliminar la cadena rel="category tag" por una cadena vacía o una que sea válida para el W3C porque "category tag" no es una de estas cadenas válidas:
+</p>
+<pre>
+$rel = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? '' : 'rel="category"';
+</pre>
+<p>De esta manera conseguimos un rel validado correctamente por el W3C. 
+</p>
+<p>Recuerda que cada vez que actualices tu blog y mientras la gente de Wordpress no lo arregle se tendrá que manualmente corregir este tema.</p>
+    </div>
+  </article>
+  <!-- /article -->
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2013/02/12/extincion-certificaciones-visual-studio-2010/" title="Extinción Certificaciones Visual Studio 2010">Extinción Certificaciones Visual Studio 2010</a>
+      </h2>
+      <p>Aunque era un hecho del que hace tiempo que se tenía constancia hasta que han quedado 5 meses Microsoft no se ha pronunciado acerca de un tema sobre el que su comunidad de desarrolladores no estaba muy de acuerdo. La situación planteada por la gente de Redmond era la siguiente, a partir del 31 de Julio de 2013 las certificaciones de Visual Studio 2010 dejarían de ser otorgadas y aunque se podría realizar el examen no se obtendría la certificación (ni MCTS ni MCPD) y pasaban a tener únicamente validez las MCSD y su correspondiente MCTS (una para cada MCDS). Este punto no era compartido por la comunidad, ya que parecía claramente que se habían volcado hace el pensamiento de únicamente hacer caja y no tener en cuenta para nada a los desarrolladores. 
+</p><!--more-->
+<p>Llegados al día de hoy se han pronunciado al respecto en un el siguiente <a href="http://borntolearn.mslearn.net/btl/b/weblog/archive/2013/02/08/update-on-visual-studio-2010-exam-retirement-dates.aspx" target="_blank" rel="noopener">post </a>en el que se indica "<strong>The following Visual Studio 2010 exams that were previously slated to retire on July 31, 2013 will now remain available for all candidates until further notice.</strong>" que significa que los examenes de Visual Studio 2010 que serían retirados en Julio de 2013, se mantendrán de forma indefinida. Los examenes afectados son los siguientes:
+<ul>
+<li>70-511: TS: Windows Applications Development with Microsoft  .NET Framework 4</li>
+<li>70-513: TS: Windows Communication Foundation Development with Microsoft .NET Framework 4</li>
+<li>70-515: TS: Web Applications Development with Microsoft .NET Framework 4</li>
+<li>70-516: TS: Accessing Data with Microsoft .NET Framework 4</li>
+<li>70-518: Pro: Designing and Developing Windows Applications Using Microsoft .NET Framework 4</li>
+<li>70-519: Pro: Designing and Developing Web Applications Using Microsoft .NET Framework 4</li>
+</ul>
+</p>
+<p>Si quieres más información acerca de las nuevas certificaciones de Microsoft puedes obtenerla <a href="http://www.microsoft.com/learning/en/us/visual-studio-certification.aspx" target="_blank" rel="noopener">aquí</a>.
+</p>
+    </div>
+  </article>
+  <!-- /article -->
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2013/01/08/buscando-constraints-y-sus-tablas-derivadas-en-oracle/" title="Buscando constraints y sus tablas derivadas en Oracle">Buscando constraints y sus tablas derivadas en Oracle</a>
+      </h2>
+      <p>El que os voy a poner es un script para Oracle que sirve para conseguir las tablas que dependen de una dada y los scripts de creacción de las mismas:</p>
+<!--more-->
+<p>
+<script src="https://gist.github.com/rfsouto/1dfcfb26cc5e35e75222669ed4d9e245.js"></script>
+</p>
+<p>Con tan sólo modificar NOMBRETABLA por el nombre de la tabla que queremos saber nos devolverá el nombre de la tabla, el nombre de la restricción, si está activa, su propietario y, lo mejor, el script de creación de la tabla en cuestión.</p>
+    </div>
+  </article>
+  <!-- /article -->
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2012/12/19/tdd-para-novatos/" title="TDD para novatos">TDD para novatos</a>
+      </h2>
+      Intentando probar el sistema de test (TDD) que implementa y trae adaptado asp.net mvc me encontré con un pequeño problema la primera vez que quise probar una conexión una base de datos de mi web, el problema radicaba en que el sistema no conseguía resolver la siguiente key  “global::System.Configuration.ConfigurationManager.ConnectionStrings.ConnectionString” de este procedimiento: <br>
+<script src="https://gist.github.com/rfsouto/8e2c2827ab4d6b1c8e73f06dbe9ea31a.js"></script>
+<!--more-->
+Puse a depurar el proyecto de test y en seguida vi el problema, las conexiones de datos no se sacan del propio web.config de la web en el caso de los test ,si no que en el app.config del proyecto de test se configuran las conexiones a base de datos que se van a utilizar durante los test, esto está muy bien para poder mantener un entorno de base de datos de test en el que los datos generados sean totalmente esperados y limitados. <br>Por tanto en cuanto me di cuenta del problema y agregué al app.config la configuración que le correspondía todo empezó a fluir correctamente: <br><blockquote><add name="ApplicationServices"<br>         connectionString="Data Source=(localhost)SQLEXPRESS;Initial Catalog=webdatabase;Integrated Security=True"<br>         providerName="System.Data.SqlClient" /></blockquote>
+    </div>
+  </article>
+  <!-- /article -->
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2012/12/18/ordenar-una-consulta-aleatoriamente-en-linq/" title="Ordenar una consulta aleatoriamente en Linq">Ordenar una consulta aleatoriamente en Linq</a>
+      </h2>
+      <p>Migrando mi pequeño proyecto personal a asp.net mvc me he encontrado que cosas que tenía en <a href="http://www.mysql.com/" rel="homepage noopener" target="_blank" title="MySQL">MySql</a> me ha apetecido no hacerlas en procedimientos almacenados y pasarlas al código propiamente dicho, puesto que son procesos que no se ejecutan muy a menudo y además poseen un alto valor de aprendizaje. <br>Uno de los problemas con los que me he encontrado es que tenía algunas consultas que tenían que dar datos ordenados aleatoriamente, esto en MySql era tan sencillo como realizar un “order by Rand()” y te quedabas tan pancho. Pues bien, la solución para <a href="http://en.wikipedia.org/wiki/Language_Integrated_Query" rel="wikipedia noopener" target="_blank" title="Language Integrated Query">Linq</a> que he encontrado la verdad es que no es nada compleja, se trata de realizar un orderby llamando a la clase <a href="http://en.wikipedia.org/wiki/Globally_unique_identifier" rel="wikipedia noopener" target="_blank" title="Globally unique identifier">GUID</a> con lo que la estructura de la consulta sería la siguiente:</p>
+<pre>var results = from ... in ... where ... orderby Guid.NewGuid() select ...;</pre>
+<p>Esto resulta muy practico para casos como el mío en que necesitaba que de un conjunto me devolviera un número de resultados aleatoriamente.</p>
+    </div>
+  </article>
+  <!-- /article -->
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2012/12/09/script-para-edicion-fotografica/" title="Script para edición fotográfica">Script para edición fotográfica</a>
+      </h2>
+      Hoy voy a presentar el sistema que me acabo de crear para poder ponerle un borde a con mi firma y la firma en el centro a mis fotografías para subirlas luego a hostings.<br><br>Partimos de una imagen inicial:<br><div><a href="http://4.bp.blogspot.com/-rfMdUp9Sw40/UMRr120ugbI/AAAAAAAAAoQ/RNVcu81OXPE/s1600/IMG_2283.JPG" imageanchor="1"><img border="0" src="http://4.bp.blogspot.com/-rfMdUp9Sw40/UMRr120ugbI/AAAAAAAAAoQ/RNVcu81OXPE/s1600/IMG_2283.JPG" target="_blank" height="213" width="320" class="imgpost"></a></div>
+
+
+    </div>
+  </article>
+  <!-- /article -->
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2012/09/28/importacion-de-un-excel-desde-vb6/" title="Importación de un excel desde Vb6">Importación de un excel desde Vb6</a>
+      </h2>
+      <p>Si trabajas o has trabajado con vb6 en algun momento te habrás encontrado con algún tipo de importación de datos, y el formato preferido tanto por clietnes como por proveedores suele ser importar un excel, por la comodidad que les representa para validar los datos visualmente. Sin embargo esto la mayor parte de las veces nos obliga a tener la misma instalación de Excel en los clientes cómo en desarrollo, y muchos de ellos no están dispuestos a pagar el coste que ello supone. </p>
+<!--more-->
+<p>Un ejemplo de esto es el siguiente código para importar un excel (es necesario que carguemos la referencia a Microsoft Excel, la versión que necesitemos o tengamos):</p>
+
+
+    </div>
+  </article>
+  <!-- /article -->
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2012/05/14/update-con-join-en-sql-server/" title="Update con Join en Sql Server">Update con Join en Sql Server</a>
+      </h2>
+      <p>Una opción realmente útil para realizar una update y que no mucha gente conoce o practica es la de anidar dos tablas, la aplicación de las join en update es complejo pero con un poco de practica la ganancia es elevada. </p>
+<!--more-->
+<p>Un par de ejemplos de actualización con joins serían los siguientes:</p>
+<script src="https://gist.github.com/rfsouto/9002777.js"></script>
+
+
+    </div>
+  </article>
+  <!-- /article -->
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2012/05/11/enum-de-mysql-en-sql-server/" title="Enum de MySql en Sql Server">Enum de MySql en Sql Server</a>
+      </h2>
+      <p>Si has llegado hasta aquí probablemente o eres un seguidor del blog, o... te has encontrado con el mismo problema que yo me encontré en su momento. Tal y como se puede ver <a href="https://dev.mysql.com/doc/refman/8.3/en/enum.html" target="_blank" rel="noopener">aquí </a>los ENUM se definen como: Un <code>ENUM</code> es un objeto de cadenas de caracteres con un valor elegido de una lista de valores permitidos que se enumeran explícitamente en la especificación de columna en tiempo de creación de la tabla.<u>Este concepto en SQL Server no existe como tal</u>, pero no es dificil de imitar el mismo. </p>
+<!--more-->
+<p>Para ello lo necesario es crear una tabla que lleve Id y Descripcion que incluya tantos registros como elementos tendría el enum en MySql. Una vez creada la tabla de la que se consumirán los datos que formarán el conjunto de nuestro campo. En la tabla que migramos de MySql en vez de que el campo sea de tipo enum le daremos al campo el tipo de dato del id de nuestra tabla de partida. Un ejemplo de exportación de una tabla podría ser la siguiente:</p>
+
+
+    </div>
+  </article>
+  <!-- /article -->
+  
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="/2012/05/11/cursor-ms-sql/" title="Cursor MS-SQL">Cursor MS-SQL</a>
+      </h2>
+      <div>En Transact SQL un cursor es una herramienta muy útil que nos permite recorrer los registros de uno en uno.  Su equivalente en cualquier lenguaje de programación sería usar un for o un for each pero esta vez aplicado a una consulta Select. 
+<!--more-->
+<p> Su estructura es la siguiente:</p>
+<script src="https://gist.github.com/rfsouto/8998482.js"></script>
+    </div>
+  </article>
+  <!-- /article -->
+  
+
+  <!-- pagination -->
+  
+  <div class="pagination">
+    
+      <a href="/page/5/">
+        <img alt="Previous" src="/assets/img/icons/icon-back.png"/> Previous
+      </a>
+    
+  </div>
+  
+  <!-- /pagination -->
+
+</section>
+<!-- /section -->
+
+
+      <!-- footer -->
+<footer class="footer" role="contentinfo">
+  <p class="imin">I'm in</p>
+  <p class="redes">
+    <a href="https://twitter.com/rf1souto" target="_blank" rel="author">
+      <img src="/assets/img/icons/icon-twitter.png" alt="Twitter"/> Twitter
+    </a>
+    <a href="https://www.linkedin.com/in/rfsouto/" target="_blank" rel="author">
+      <img src="/assets/img/icons/icon-linkedin.png" alt="LinkedIn"/> LinkedIn
+    </a>
+    <a href="https://github.com/rfsouto" target="_blank" rel="author">
+      <img src="/assets/img/icons/icon-github.png" alt="GitHub"/> GitHub
+    </a>
+  </p>
+</footer>
+<!-- /footer -->
+
+    </div>
+  </body>
+</html>

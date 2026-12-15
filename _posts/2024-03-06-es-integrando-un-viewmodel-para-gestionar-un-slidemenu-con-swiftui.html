@@ -1,0 +1,24 @@
+---
+layout: post
+title: "[ES] Integrando un ViewModel para gestionar un SlideMenu con SwiftUI"
+date: 2024-03-06
+---
+
+
+<p>Continuamos expandiendo las fronteras de lo que hemos construido previamente, y en este artículo, estamos listos para enriquecer nuestra implementación de SwiftUI con la adición de un ViewModel. Nuestro enfoque lleva las cosas un paso más allá, dado que los Bindings de los TabView no funcionan como cabría esperar, para asegurar el correcto funcionamiento de nuestros componentes. Prepárate para descubrir cómo un ViewModel puede ser la clave para desbloquear un nuevo nivel de eficiencia y efectividad en nuestras aplicaciones, incluso cuando las rutas tradicionales no estén alineadas con nuestras necesidades.</p>
+
+<!--more-->
+
+<p>Partiendo del código de ejemplo del anterior post, vamos a añadir nuestro ViewModel y en él trasladamos y convertimos nuestros State en Published. Además, la lógica que aplicábamos en los onAppear de los tabs pasa a estar en el ViewModel cuando el valor de la opción seleccionada cambia. </p>
+
+<p><script src="https://gist.github.com/rfsouto/bd4e2afeff2be0dd4ab16bbb63e52732.js"></script></p>
+
+<p>Con este cambio hecho, quitamos esas referencias en la vista, enlazamos el ViewModel como ObservedObject para poder ver sus cambios y podemos retirar la gestión que hacíamos en los onAppear porque ya se gestiona en el ViewModel todo el ciclo de vida. </p>
+
+<p><script src="https://gist.github.com/rfsouto/e8757caafbe3f3fd1da7ebbca055b081.js"></script></p>
+
+<p>Pero hay un cambio que no hemos comentado todavía, el Binding al TabView cambia de formato porque si asignamos con su forma reducida, cuando seleccionamos el menú, no previene que esa vista se muestre porque el ciclo de vida en la asignación con dólar y la escritura completa de la gestión del binding es diferente. El Binding usando dólar en el caso del TabView sólo transmite la opción seleccionada la primera vez, el resto del tiempo es el control el que tiene la gestión de todo el ciclo. En cambio, con la opción de escribir toda la gestión del binding nos aseguramos de que siempre se propaga el valor desde el ViewModel a la View. </p>
+
+<p><script src="https://gist.github.com/rfsouto/8abeb6f8cfbfbe481ef102e10b9d07b5.js"></script></p>
+
+<p>Como siempre, el código del que se habla en este artículo está completo disponible en Github en <a href="https://github.com/rfsouto/TabViewWithSideMenuWithViewModel" data-type="link" data-id="https://github.com/rfsouto/TabViewWithSideMenuWithViewModel">este repositorio</a>.</p>

@@ -1,0 +1,25 @@
+<!-- header -->
+<header class="header clear" role="banner">
+  <!-- nav -->
+  <nav class="nav" role="navigation">
+    <ul>
+      <li class="menu-item{% if page.url == '/' %} current-menu-item{% endif %}">
+        <a href="{{ '/' | relative_url }}">Blog</a>
+      </li>
+      <li class="menu-item{% if page.url contains '/about' %} current-menu-item{% endif %}">
+        <a href="{{ '/about/' | relative_url }}">About</a>
+      </li>
+    </ul>
+  </nav>
+  <!-- /nav -->
+
+  <!-- logo -->
+  <div class="logo">
+    <a href="{{ '/' | relative_url }}" title="{{ site.title }}" rel="home">
+      <span class="title-blue">self.</span>rfsouto();
+    </a>
+  </div>
+  <div id="site-description">{{ site.description }}</div>
+  <!-- /logo -->
+</header>
+<!-- /header -->

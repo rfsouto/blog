@@ -1,0 +1,26 @@
+---
+layout: post
+title: "WordPress: Bad value category tag for attribute rel on element a"
+date: 2013-02-20
+---
+
+
+<p>Si el validador del <a href="http://validator.w3.org/" target="_blank" rel="noopener">W3C</a> te está devolviendo este error que indica que tienes un valor de rel incorrecto sucede porque está encontrando espacios en el mismo.</p>
+<!--more-->
+<p>Por alguna razón la gente de Wordpress todavía no lo ha arreglado en las últimas versiones. El problema se arregla editando el archivo:
+wp-includes/category-template.php
+</p>
+<p>Estes son los pasos a seguir para arreglar el problema:</p>
+<p>Hay que ir a la linea 163 de nuestro archivo de category template (wp-includes/category-template.php):
+</p>
+<pre>
+$rel = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? 'rel="category tag"' : 'rel="category"';
+</pre>
+<p>Y eliminar la cadena rel="category tag" por una cadena vacía o una que sea válida para el W3C porque "category tag" no es una de estas cadenas válidas:
+</p>
+<pre>
+$rel = ( is_object( $wp_rewrite ) && $wp_rewrite->using_permalinks() ) ? '' : 'rel="category"';
+</pre>
+<p>De esta manera conseguimos un rel validado correctamente por el W3C. 
+</p>
+<p>Recuerda que cada vez que actualices tu blog y mientras la gente de Wordpress no lo arregle se tendrá que manualmente corregir este tema.</p>

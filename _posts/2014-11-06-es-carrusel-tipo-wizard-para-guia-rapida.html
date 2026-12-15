@@ -1,0 +1,22 @@
+---
+layout: post
+title: "[ES] Carrusel tipo wizard para guía rápida"
+date: 2014-11-06
+---
+
+
+<p>Si alguna vez os habéis planteado tener que crear una guía rápida accesible para vuestra app con una serie de imágenes os habréis dado cuenta de que os iría perfecto un pequeño carrusel de imágenes que reaccionara al slide del usuario y se fueran pasando. Recientemente nos hizo falta para nuestra app y lo llevé a cabo. Ahora extraigo un sample para que quién lo necesite pueda reutilizar las directrices del mismo. </p> 
+
+<!--more-->
+
+<p>La estructura que ideamos es bastante sencilla, lo único que hacemos es poner las imágenes cómo fondo en un grid e ir rotándolas cuando se hace el slide. Le añadimos las transiciones para que sea más amigable y se parezca a un control pivot pero sin giro infinito. Después de nuestras imágenes situamos un stackpanel que se encargará de albergar la barra de progreso cómo si fuera un wizard repartiendo las posiciones y marcándonos nuestro avance en el tutorial. </p>
+
+<script src="https://gist.github.com/rfsouto/3922ca12b1bd12cab297.js"></script>
+
+<p>Para indicar los datos iniciales de la barra wizard sólo hay que darle valor a estas tres propiedades:</p>
+
+<script src="https://gist.github.com/rfsouto/fb3cfe66e6695bbe6e0d.js"></script>
+
+<p>Con ello podemos definir el número de posiciones de la barra, la posición en la que se encuentra ahora mismo y el color con el que queremos que se muestre. </p>
+
+<p>Y sin más os dejo <a href="https://github.com/rfsouto/CarrouselWizardSample">el proyecto en GitHub</a> para quien quiera probarlo, trastear con él y, sobre todo, usarlo!</p>

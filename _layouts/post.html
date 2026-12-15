@@ -1,0 +1,18 @@
+---
+layout: default
+---
+
+<!-- section -->
+<section role="main">
+  <!-- article -->
+  <article id="post-{{ page.slug }}" class="post type-post">
+    <div class="post-center">
+      <h2>
+        <a href="{{ page.url | relative_url }}" title="{{ page.title }}">{{ page.title }}</a>
+      </h2>
+      {{ content }}
+    </div>
+  </article>
+  <!-- /article -->
+</section>
+<!-- /section -->

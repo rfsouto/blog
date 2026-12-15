@@ -1,0 +1,40 @@
+---
+layout: post
+title: "[EN][#ASPNETMVC] Unobtrusive validation with jQuery on MVC"
+date: 2013-11-20
+---
+
+
+<p>Making some workshop for my company trainer program who we will release soon i was reviewing some old code that i don´t publish on the blog. </p>
+
+<p>One of this is the use os unobtrusive validation using jQuery on ASP.NET MVC 4 app with Razor engine. </p>
+<!--more-->
+<h3 id="whatwewant">What we want</h3>
+
+<p>In my app i want to validate, when a user is registering is name and name of league, if the user name exists, if the league name exists and if the pair nameleage-passleague is correct. </p>
+
+<p>Post will focus only on the subject league and password league. This is the part of the form for that. </p>
+
+<script src="https://gist.github.com/rfsouto/9089048.js"></script>
+
+<h3 id="whatwedo">What we do</h3>
+
+<p>At the bottom of the page i have a @section Scripts created on my shared folder in the _Layout.csthml:</p>
+
+<script src="https://gist.github.com/rfsouto/9089057.js"></script>
+
+<p>And the code of the @section Scripts before editing is: </p>
+
+<script src="https://gist.github.com/rfsouto/9089059.js"></script>
+
+<p>Then it´s time to call functions that validates in the backend the data. For this we use jQuery and edit the $(document).ready(function () {}); like this using ajax jQuery function. </p>
+
+<script src="https://gist.github.com/rfsouto/9089063.js"></script>
+
+<p>I think that jQuery ajax method is better explained in a hunderd post on internet. The only specific from asp.net mvc is <code>@Url.Action("LigaCreada")</code> that provide us the url for the action who validate on the backend. At the first time i have a simple implementation for this action:</p>
+
+<script src="https://gist.github.com/rfsouto/9089104.js"></script>
+
+<p>Action connect to database an validate if exists the pair leagueName-leaguePassword if any row is loaded we will get true else we´ll get false. </p>
+
+<p>There is a simple resumen of how to use unobtrusive validation with jQuery on aspnet mvc 4 apps. </p>

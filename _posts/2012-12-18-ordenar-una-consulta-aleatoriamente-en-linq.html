@@ -1,0 +1,10 @@
+---
+layout: post
+title: "Ordenar una consulta aleatoriamente en Linq"
+date: 2012-12-18
+---
+
+
+<p>Migrando mi pequeño proyecto personal a asp.net mvc me he encontrado que cosas que tenía en <a href="http://www.mysql.com/" rel="homepage noopener" target="_blank" title="MySQL">MySql</a> me ha apetecido no hacerlas en procedimientos almacenados y pasarlas al código propiamente dicho, puesto que son procesos que no se ejecutan muy a menudo y además poseen un alto valor de aprendizaje. <br>Uno de los problemas con los que me he encontrado es que tenía algunas consultas que tenían que dar datos ordenados aleatoriamente, esto en MySql era tan sencillo como realizar un “order by Rand()” y te quedabas tan pancho. Pues bien, la solución para <a href="http://en.wikipedia.org/wiki/Language_Integrated_Query" rel="wikipedia noopener" target="_blank" title="Language Integrated Query">Linq</a> que he encontrado la verdad es que no es nada compleja, se trata de realizar un orderby llamando a la clase <a href="http://en.wikipedia.org/wiki/Globally_unique_identifier" rel="wikipedia noopener" target="_blank" title="Globally unique identifier">GUID</a> con lo que la estructura de la consulta sería la siguiente:</p>
+<pre>var results = from ... in ... where ... orderby Guid.NewGuid() select ...;</pre>
+<p>Esto resulta muy practico para casos como el mío en que necesitaba que de un conjunto me devolviera un número de resultados aleatoriamente.</p>

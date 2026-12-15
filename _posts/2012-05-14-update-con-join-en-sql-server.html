@@ -1,0 +1,21 @@
+---
+layout: post
+title: "Update con Join en Sql Server"
+date: 2012-05-14
+---
+
+
+<p>Una opción realmente útil para realizar una update y que no mucha gente conoce o practica es la de anidar dos tablas, la aplicación de las join en update es complejo pero con un poco de practica la ganancia es elevada. </p>
+<!--more-->
+<p>Un par de ejemplos de actualización con joins serían los siguientes:</p>
+<script src="https://gist.github.com/rfsouto/9002777.js"></script>
+
+<p>Este está aplicado en mi propio proyecto, introduzco así por encima las tablas implicadas, un usuario tiene múltiples jugadores en su equipo (jugadoresequipo) y queremos saber y dejar patente el valor de dichos jugadores.</p>
+
+<p>De este modo se está realizando un sumatorio del valor de los jugadores por usuario y colocándolo en el campo ValorEquipo del usuario.</p>
+
+<p>Otro ejemplo más sencillo y genérico podría ser lo siguiente:</p>
+
+<script src="https://gist.github.com/rfsouto/9002794.js"></script>
+
+<p>Espero haberos ayudado, no olvidéis compartir y/o comentar. </p>

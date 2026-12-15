@@ -1,0 +1,19 @@
+<head>
+  <meta charset="UTF-8">
+  <title>{% if page.title %}{{ page.title }} : {% endif %}{{ site.title }}</title>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+  <!-- icons -->
+  <link href="{{ '/assets/img/icons/logor.png' | relative_url }}" rel="shortcut icon">
+  <link href="{{ '/assets/img/icons/touch.png' | relative_url }}" rel="apple-touch-icon-precomposed">
+
+  <!-- fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Noto+Sans:400,400italic,700,700italic" rel="stylesheet" type="text/css">
+
+  <!-- css -->
+  <link rel="stylesheet" href="{{ '/assets/css/normalize.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+  {% seo %}
+</head>

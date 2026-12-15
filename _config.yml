@@ -1,0 +1,32 @@
+title: "self.rfsouto()"
+description: "Please wait, developing..."
+url: "https://rfsouto.com"
+baseurl: ""
+lang: en-GB
+author: rfsouto
+
+permalink: /:year/:month/:day/:title/
+
+paginate: 10
+paginate_path: "/page/:num/"
+
+plugins:
+  - jekyll-paginate
+  - jekyll-seo-tag
+
+collections:
+  pages:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

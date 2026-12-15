@@ -1,0 +1,35 @@
+---
+layout: default
+title: Blog
+---
+
+<!-- section -->
+<section role="main">
+
+  {% for post in paginator.posts %}
+  <!-- article -->
+  <article class="post">
+    <div class="post-center">
+      <h2>
+        <a href="{{ post.url | relative_url }}" title="{{ post.title }}">{{ post.title }}</a>
+      </h2>
+      {{ post.excerpt }}
+    </div>
+  </article>
+  <!-- /article -->
+  {% endfor %}
+
+  <!-- pagination -->
+  {% if paginator.total_pages > 1 %}
+  <div class="pagination">
+    {% if paginator.next_page %}
+      <a href="{{ paginator.next_page_path | relative_url }}">
+        <img alt="Previous" src="{{ '/assets/img/icons/icon-back.png' | relative_url }}"/> Previous
+      </a>
+    {% endif %}
+  </div>
+  {% endif %}
+  <!-- /pagination -->
+
+</section>
+<!-- /section -->
