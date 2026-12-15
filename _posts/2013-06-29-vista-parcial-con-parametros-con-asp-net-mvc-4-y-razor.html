@@ -13,7 +13,7 @@ date: 2013-06-29
 
 <p>Pero vamos a introducirnos en el código, al ir pasando la página inicial me di cuenta de que no existen los controles como tal con Razor, me explico un poco mejor, cuando queremos hacer cualquier cosa con cshtml sólo tenemos una vista de código, ni vista de diseño ni vista compartida. Esto puede parecer un engorro pero yo creo que esto vuelve las cosas más claras, no se programa asp como si fuera una aplicación de escritorio, es una aplicación web y hay que hacerla como tal. Pero este punto me planteaba el primer problema, en la página inicial tenía una lista con el top de los 5 mejores jugadores por posición tal que así:</p>
 
-<img src="http://rfsouto.com/wp-content/uploads/2013/06/ListaVieja1.jpg" alt="ListaVieja" width="869" height="133" class="alignleft size-full wp-image-689" />
+<img src="/blog/assets/img/posts/ListaVieja1.jpg" alt="ListaVieja" width="869" height="133" class="alignleft size-full wp-image-689" />
 
 <p>La primera solución fue traspasar el código de una estructura a otra pero seguro que veis la chapuza a primera vista:</p>
 <pre>
@@ -37,7 +37,7 @@ date: 2013-06-29
 <p>A grandes rasgos para quien tenga algo menos de idea, en el ViewBag.Delanteros hay una lista de mis jugadores que generé en el controlador del index y luego sólo escribo su nombre y sus puntos. El caso es que esto se repite para cada una de las posiciones por lo que, si creamos una vista parcial a la que le pasamos el objeto de la ViewBag y el título que ponerle podremos pasar de tener el código repetido 4 veces a tenerlo solamente una vez y bien organizado. </p>
 
 <p>Así que en la misma carpeta en la que se encuentra el archivo Index.cshtml creo mi vista parcial:</p>
-<img src="http://rfsouto.com/wp-content/uploads/2013/06/VistaParcial1.jpg" alt="VistaParcial" width="511" height="504" class="aligncenter size-full wp-image-693" />
+<img src="/blog/assets/img/posts/VistaParcial1.jpg" alt="VistaParcial" width="511" height="504" class="aligncenter size-full wp-image-693" />
 
 <p>Una vez creada la vista parcial nos aparecerá vacía y pasamos a generar el código del control que necesitamos.</p>
 <pre>
@@ -84,6 +84,6 @@ date: 2013-06-29
 
 <p> De esta manera llamo a mi vista parcial creando un nuevo ViewData en el que le paso un parámetro "Jugadores" que es la lista a mostrar y un parámetro "Posición" que forma parte de nuestro título. De este modo el resultado es el siguiente: </p>
 
-<img src="http://rfsouto.com/wp-content/uploads/2013/06/NewList1.jpg" alt="NewList" width="821" height="153" class="aligncenter size-full wp-image-700" />
+<img src="/blog/assets/img/posts/NewList1.jpg" alt="NewList" width="821" height="153" class="aligncenter size-full wp-image-700" />
 
 <p>Y de este modo conseguí mis dos objetivos, tener mi lista que estaba hecha con ASP.NET MVC 3 y el motor de páginas aspx migrada a ASP.NET MVC 4 y con el motor Razor y además realizar mi primer control MVC4 que reciba parámetros. Si esto os ayuda en vuestros propios proyectos no dudéis en comentar y contarnos vuestra experiencia. </p>

@@ -16,7 +16,7 @@ date: 2013-08-18
 <p>Esta porción de código mapea en la conexión que le indiquemos (en este caso usa DefaultConnection del archvio web.config) la tabla en la que se gestionarán los usuarios (UserProfile) y los campos que gestionarán el id de usuario (UserId) y el campo que albergará el nombre de usuario (UserName). A mayores de todo esto incluye que si la tabla no existiese esta se creará. </p>
 
 <p>Si queremos usar nuestra propia tabla para la gestión de los usuarios, sólo necesitaremos que nuestra tabla incluya un campo para el id de usuario y otra para el nombre de usuario, podríamos usar por ejemplo como campo de nombre usuario el correo de registro, y así el login se produciría con el correo de registro. En mi caso ya tenía una base de datos que usaba para ejemplos y demos, así que reutilicé esta tabla: </p> 
-<img src="http://rfsouto.com/wp-content/uploads/2013/08/users1.png" alt="users" width="240" height="159" class="aligncenter size-full wp-image-743" />
+<img src="/blog/assets/img/posts/users1.png" alt="users" width="240" height="159" class="aligncenter size-full wp-image-743" />
 
 <p>En esta tabla los campos que quiero que utilice SimpleMembership son "IdUsuarios" como id y "Usuarios" para el nombre del usuario, así que cambio la cadena anterior por esta: </p>
 
