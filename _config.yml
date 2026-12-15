@@ -5,6 +5,8 @@ baseurl: "/blog"
 lang: en-GB
 author: rfsouto
 
+future: false
+
 permalink: /:year/:month/:day/:title/
 
 paginate: 10
