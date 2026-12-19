@@ -20,17 +20,17 @@ La idea es ejecutar tres comandos en secuencia, cada uno con una tarea concreta:
 
 Partimos de una imagen original de alta resolución (4200×2800):
 
-![Imagen original](/blog/assets/img/posts/IMG_2283.JPG)
+![Imagen original](/assets/img/posts/IMG_2283.JPG)
 
 Las firmas deben estar en una **carpeta diferente** a las fotos, para que el comando no las procese junto con las imágenes. Las que yo utilizo son en formato PNG:
 
 Marca de agua central:
 
-![Firma marca de agua](/blog/assets/img/posts/Firma.png)
+![Firma marca de agua](/assets/img/posts/Firma.png)
 
 Firma inferior:
 
-![Firma inferior](/blog/assets/img/posts/FirmaPlana.png)
+![Firma inferior](/assets/img/posts/FirmaPlana.png)
 
 ## Los comandos
 
@@ -68,6 +68,6 @@ mogrify -gravity center -draw "image Over 0,0 500,51 'firmas/Firma.png'" *.png
 
 Y el resultado final:
 
-![Resultado final](/blog/assets/img/posts/IMG_2283_resultado.png)
+![Resultado final](/assets/img/posts/IMG_2283_resultado.png)
 
 La primera vez me llevó un par de horas afinar los parámetros, pero una vez configurado, procesar un grupo de fotos lleva menos de un minuto.

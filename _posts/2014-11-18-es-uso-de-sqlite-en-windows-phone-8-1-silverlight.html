@@ -14,13 +14,13 @@ date: 2014-11-18
 <p>Pero cómo ya estamos en 2014 y no podemos esperar mucho a que los propietarios de dichas librerías tengan a bien cambiar los target de sus desarrollos en nuget, hay que buscar otras soluciones. En su momento Microsoft Open Technologies creó una <a href="http://msopentech.com/blog/2014/02/03/new-open-source-portable-class-library-sqlite/">Portable Class Library</a> que está en nuget y que nos cubre nuestras necesidades perfectamente. </p>
 
 <p>Cómo prerrequisito tendremos que instalarnos primero de nada el SQLite Extension SDK correspondiente a nuestra plataforma, se pueden encontrar <a href="https://www.sqlite.org/download.html">aquí</a>. Y una vez instalado añadimos la referencia a nuestro proyecto:</p>
-<img src="/blog/assets/img/posts/2014-11-18_16-10-52-700x432.png" alt="2014-11-18_16-10-52" class="aligncenter size-large wp-image-1040" />
+<img src="/assets/img/posts/2014-11-18_16-10-52-700x432.png" alt="2014-11-18_16-10-52" class="aligncenter size-large wp-image-1040" />
 
 <p>Cómo es una librería nativa, la opción "Any CPU" no está disponible a la hora de depurar, necesitaremos seleccionar la plataforma de destino: Si es nuestro emulador x86 y si es nuestro dispositivo ARM. </p>
 
 <p>Ahora usaremos <a href="http://www.nuget.org/packages/SQLitePCL/">nuget </a>para instalar la Portable Class Library</p>
 
-<img src="/blog/assets/img/posts/2014-11-18_16-28-39-700x466.png" alt="2014-11-18_16-28-39" class="aligncenter size-large wp-image-1042" />
+<img src="/assets/img/posts/2014-11-18_16-28-39-700x466.png" alt="2014-11-18_16-28-39" class="aligncenter size-large wp-image-1042" />
 
 <p>Con esto tenemos todo preparado para poder utilizar la librería. Supongamos por ejemplo que queremos crear una base de datos llamada Storage.db con una tabla Personas:</p>
 <script src="https://gist.github.com/rfsouto/4e5e3215a977b74f0e52.js"></script>
