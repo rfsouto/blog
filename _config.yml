@@ -24,6 +24,13 @@ collections:
 defaults:
   - scope:
       path: ""
+    values:
+      image:
+        path: /assets/img/og/default.png
+        width: 1200
+        height: 627
+  - scope:
+      path: ""
       type: pages
     values:
       layout: page
